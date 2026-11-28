@@ -7,6 +7,7 @@ import { Photo } from '@/components/photo'
 import { photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/qui-sommes-nous' },
   title: 'L’entreprise | Technique Résistances Maroc, fabricant depuis 2006',
   description:
     'Technique Résistances Maroc conçoit et fabrique des résistances chauffantes et des machines industrielles à Tit Mellil, Casablanca, depuis 2006.',

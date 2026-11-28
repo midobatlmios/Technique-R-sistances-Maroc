@@ -566,9 +566,34 @@ p { margin: 0; }
 .page-fade { animation: page-in .45s ease-out both; }
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* Scroll reveal: hidden state only applies once JS has enabled motion. */
-.motion .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
-.motion .reveal.is-visible { opacity: 1; transform: none; }
+/* "Power on" while scrolling: content is never hidden, only cold until it is on screen.
+   Cold states only apply once JS has enabled motion (.motion on <html>). */
+:root { --cold: #b9b9b4; }
+
+/* Section titles: the kicker bar is a cold element that heats up and glows once. */
+.kicker::before { transform-origin: left center; }
+.motion .section-head.warm:not(.is-on) .kicker { color: var(--muted); }
+.motion .section-head.warm:not(.is-on) .kicker::before { background: var(--cold); transform: scaleX(.4); }
+.motion .section-head.warm .kicker { transition: color .6s ease .2s; }
+.motion .section-head.warm .kicker::before { transition: background .6s ease .1s, transform .7s var(--ease-out); }
+.motion .section-head.warm.is-on .kicker::before { animation: bar-glow 1.4s ease-out .2s 1; }
+@keyframes bar-glow { 0%, 100% { box-shadow: none; } 45% { box-shadow: 0 0 8px 1px rgba(255, 90, 0, .85), 0 0 18px 2px rgba(220, 1, 3, .35); } }
+
+/* Product drawings: heating lines are grey, then switch on card by card. */
+.motion .product-card.warm:not(.is-on) .product-art svg [stroke="#dc0103"] { stroke: var(--cold); }
+.motion .product-card.warm:not(.is-on) .product-art svg [fill="#dc0103"] { fill: var(--cold); }
+.motion .product-card.warm.is-on .product-art svg [stroke="#dc0103"] { animation: power-on-stroke 1.1s ease-out var(--warm-delay, 0ms) backwards; }
+.motion .product-card.warm.is-on .product-art svg [fill="#dc0103"] { animation: power-on-fill 1.1s ease-out var(--warm-delay, 0ms) backwards; }
+@keyframes power-on-stroke {
+  0% { stroke: var(--cold); filter: none; }
+  45% { stroke: var(--heat); filter: drop-shadow(0 0 3px rgba(255, 110, 0, .9)) drop-shadow(0 0 8px rgba(220, 1, 3, .6)); }
+  100% { stroke: #dc0103; filter: none; }
+}
+@keyframes power-on-fill {
+  0% { fill: var(--cold); filter: none; }
+  45% { fill: var(--heat); filter: drop-shadow(0 0 4px rgba(255, 110, 0, .9)); }
+  100% { fill: #dc0103; filter: none; }
+}
 .figure strong { font-variant-numeric: tabular-nums; }
 
 /* ---------- Hero ---------- */
@@ -656,7 +681,6 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .embers, .hero-glow { display: none; }
-  .motion .reveal { opacity: 1; transform: none; }
   /* Functional feedback keeps moving: the spinner shows a quote is being sent. */
   .spin { animation-duration: .9s !important; animation-iteration-count: infinite !important; }
 }

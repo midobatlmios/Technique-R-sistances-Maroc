@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Wrench } from 'lucide-react'
 import { contact } from '@/lib/contact'
@@ -9,6 +10,10 @@ import { ReferencesMarquee } from '@/components/references'
 import { visibleReferences } from '@/lib/references'
 import { Photo } from '@/components/photo'
 import { machines, photos } from '@/lib/catalogue'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 const yearsOfExperience = new Date().getFullYear() - 2006
 

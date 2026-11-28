@@ -3,25 +3,11 @@
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
-// Elements that fade/slide in when they enter the viewport.
-const REVEAL = [
-  '.section-head',
-  '.product-card',
-  '.machine-card',
-  '.step',
-  '.sector-row',
-  '.info-card',
-  '.split > *',
-  '.machine-row',
-  '.cta-band .container > *',
-  '.figure',
-  '.faq details',
-  '.contact-card',
-  '.quote-form',
-  '.quote-checklist',
-  '.product-details > div',
-  '.footer-grid > *',
-].join(',')
+// Content is never hidden while scrolling: only two small "power on" moments.
+// 1. Section titles heat up: the kicker bar warms from grey to red, the title settles in.
+// 2. Product drawings switch on: their heating lines go from cold grey to red, card by card.
+// Key figures count up once they are on screen.
+const WARM = ['.section-head', '.product-card', '.figure'].join(',')
 
 function countUp(el: HTMLElement) {
   const text = el.dataset.final ?? el.textContent ?? ''
@@ -53,25 +39,21 @@ export function Motion() {
     }
     root.classList.add('motion')
 
-    const items = [...document.querySelectorAll<HTMLElement>(REVEAL)].filter((el) => !el.classList.contains('is-visible'))
-    items.forEach((el) => {
-      el.classList.add('reveal')
-      // Stagger siblings that share the same parent (cards in a grid, list items…).
-      const siblings = [...(el.parentElement?.children ?? [])].filter((c) => c.matches(REVEAL))
-      el.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(el), 6) * 80}ms`)
-    })
+    const items = [...document.querySelectorAll<HTMLElement>(WARM)].filter((el) => !el.classList.contains('is-on'))
+    items.forEach((el) => el.classList.add('warm'))
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
+        // Cards that arrive on screen together switch on one after the other.
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
           const el = entry.target as HTMLElement
-          el.classList.add('is-visible')
+          el.style.setProperty('--warm-delay', `${Math.min(i, 5) * 140}ms`)
+          el.classList.add('is-on')
           el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp)
           observer.unobserve(el)
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.35 },
     )
     items.forEach((el) => observer.observe(el))
     return () => observer.disconnect()

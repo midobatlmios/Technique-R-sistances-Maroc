@@ -7,6 +7,7 @@ import { Photo } from '@/components/photo'
 import { photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/sur-mesure' },
   title: 'Résistance chauffante sur mesure | Technique Résistances Maroc',
   description:
     'Faites fabriquer votre résistance chauffante sur mesure à Casablanca : d’après plan, photo ou échantillon, à l’unité ou en série.',

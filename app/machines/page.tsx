@@ -7,6 +7,7 @@ import { Photo } from '@/components/photo'
 import { machines, photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/machines' },
   title: 'Machines : fours industriels, réchauffeurs RLT, emballage | Technique Résistances Maroc',
   description:
     'Fours industriels, réchauffeurs en ligne RLT et machines d’emballage fabriqués sur mesure à Casablanca par Technique Résistances Maroc.',

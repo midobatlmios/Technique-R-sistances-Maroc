@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { siteUrl } from '@/lib/site'
+import { isIndexable, siteUrl } from '@/lib/site'
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/', disallow: '/api/' },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    // Crawling stays allowed so Google can read the "noindex" tag on the demo.
+    ...(isIndexable && { sitemap: `${siteUrl}/sitemap.xml` }),
   }
 }

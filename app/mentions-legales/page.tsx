@@ -8,6 +8,7 @@ import { company, host, lastUpdated } from '@/lib/legal'
 import { photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/mentions-legales' },
   title: 'Mentions légales | Technique Résistances Maroc',
   description: 'Mentions légales du site de Technique Résistances Maroc : éditeur, hébergement, propriété intellectuelle.',
 }

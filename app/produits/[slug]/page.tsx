@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/produits/[slug]'>
   return {
     title: `${product.title} sur mesure à Casablanca | Technique Résistances Maroc`,
     description: product.seo,
+    alternates: { canonical: `/produits/${product.slug}` },
   }
 }
 

@@ -5,9 +5,10 @@ import { CtaBand, PageHeader, ProductGrid } from '@/components/blocks'
 import { photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/produits' },
   title: 'Produits : colliers, cartouches, thermoplongeurs | Technique Résistances Maroc',
   description:
-    'Colliers chauffants, thermoplongeurs, résistances blindées et à ailettes, cartouches, infrarouge, silicone, régulation : 11 familles de produits fabriqués à Casablanca.',
+    'Colliers chauffants, thermoplongeurs, résistances blindées, cartouches, infrarouge, silicone : 11 familles de produits fabriqués à Casablanca.',
 }
 
 const requestInfo = [

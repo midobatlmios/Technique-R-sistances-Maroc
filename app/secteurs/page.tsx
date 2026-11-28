@@ -4,6 +4,7 @@ import { CtaBand, PageHeader, SectorGrid } from '@/components/blocks'
 import { photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/secteurs' },
   title: 'Secteurs : plasturgie, traitement de surface, agroalimentaire | Technique Résistances Maroc',
   description:
     'Résistances chauffantes pour la plasturgie, le traitement de surface, les presses, les métiers de bouche et l’emballage industriel au Maroc.',

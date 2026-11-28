@@ -13,3 +13,8 @@ export const siteName = 'Technique Résistances Maroc'
 // empty reference slots, "[à compléter]" legal fields) so they can review it. Leave it unset on
 // the live site: unconfirmed content is then hidden instead of shown to visitors.
 export const isDemo = process.env.NEXT_PUBLIC_DEMO === '1'
+
+// Google may only index the site once it runs on its final domain (NEXT_PUBLIC_SITE_URL set)
+// and is not in demo mode. Otherwise (Vercel demo, previews) every page is marked "noindex",
+// so Google never lists the demo copy and confuses it with the real site later.
+export const isIndexable = Boolean(process.env.NEXT_PUBLIC_SITE_URL) && !isDemo

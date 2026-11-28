@@ -10,6 +10,7 @@ import { photos } from '@/lib/catalogue'
 import { getProduct } from '@/lib/products'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact et devis | Technique Résistances Maroc, Tit Mellil',
   description:
     'Demandez un devis pour votre résistance chauffante ou machine industrielle. Téléphone, WhatsApp et formulaire. Tit Mellil, Casablanca.',

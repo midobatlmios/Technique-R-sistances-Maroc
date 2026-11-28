@@ -8,6 +8,7 @@ import { company, host, lastUpdated, showLegal } from '@/lib/legal'
 import { photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/confidentialite' },
   title: 'Politique de confidentialité | Technique Résistances Maroc',
   description:
     'Comment Technique Résistances Maroc utilise et protège les données envoyées via le formulaire de devis, conformément à la loi 09-08.',
