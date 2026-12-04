@@ -7,6 +7,11 @@ const nextConfig = {
     qualities: [75],
     remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com', pathname: '/**' }],
   },
+  // The "Sur mesure" page was replaced by the online configurator: old links and Google results
+  // land on the configurator instead of a 404.
+  async redirects() {
+    return [{ source: '/sur-mesure', destination: '/configurateur', permanent: true }]
+  },
 }
 
 export default nextConfig

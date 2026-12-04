@@ -5,6 +5,7 @@ import { contact } from '@/lib/contact'
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
 import { CtaBand, ProcessSteps, ProductGrid, SectorGrid } from '@/components/blocks'
 import { Embers } from '@/components/embers'
+import { ConfigTeaser } from '@/components/config-teaser'
 import { MapSection } from '@/components/map-section'
 import { ReferencesMarquee } from '@/components/references'
 import { visibleReferences } from '@/lib/references'
@@ -76,6 +77,26 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="section section-alt cfg-teaser">
+          <div className="container cfg-teaser-grid">
+            <div>
+              <span className="kicker">Nouveau · Configurateur en ligne</span>
+              <h2>Dessinez votre résistance, recevez votre devis</h2>
+              <p className="split-lead">
+                Choisissez le type, entrez vos cotes, votre tension et votre puissance : le plan
+                se dessine sous vos yeux. Un clic, et votre demande arrive complète à l’atelier.
+              </p>
+              <ol className="cfg-teaser-steps">
+                <li><strong>01</strong> Type de résistance</li>
+                <li><strong>02</strong> Dimensions et puissance</li>
+                <li><strong>03</strong> Devis sous 48h</li>
+              </ol>
+              <Link className="btn btn-red" href="/configurateur">Configurer ma résistance <ArrowRight size={18} /></Link>
+            </div>
+            <ConfigTeaser />
+          </div>
+        </section>
+
         <section className="section section-dark">
           <div className="container">
             <div className="section-head section-head-link">
@@ -142,7 +163,7 @@ export default function HomePage() {
             </div>
             <ProcessSteps />
             <div className="section-foot">
-              <Link className="btn btn-red" href="/sur-mesure">Comment ça marche <ArrowRight size={18} /></Link>
+              <Link className="btn btn-red" href="/configurateur">Configurer ma résistance <ArrowRight size={18} /></Link>
             </div>
           </div>
         </section>

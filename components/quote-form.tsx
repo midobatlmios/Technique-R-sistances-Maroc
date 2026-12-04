@@ -35,7 +35,9 @@ function FieldError({ errors, name }: { errors: FieldErrors; name: keyof FieldEr
   return <span className="field-error" id={`err-${name}`}>{errors[name]}</span>
 }
 
-export function QuoteForm({ defaultProduct = '' }: { defaultProduct?: string }) {
+type Prefill = Partial<Record<'dimensions' | 'tension' | 'puissance' | 'quantite' | 'message', string>>
+
+export function QuoteForm({ defaultProduct = '', prefill = {} }: { defaultProduct?: string; prefill?: Prefill }) {
   const [sent, setSent] = useState<Sent | null>(null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -159,14 +161,14 @@ export function QuoteForm({ defaultProduct = '' }: { defaultProduct?: string }) 
         </select>
       </label>
       <div className="form-row form-row-4">
-        <label>Dimensions<input name="dimensions" placeholder="Ø, longueur…" maxLength={160} /></label>
-        <label>Tension<input name="tension" placeholder="230 V, 400 V…" maxLength={60} /></label>
-        <label>Puissance<input name="puissance" placeholder="kW / W" maxLength={60} /></label>
-        <label>Quantité<input name="quantite" type="number" min={1} placeholder="1" /></label>
+        <label>Dimensions<input name="dimensions" defaultValue={prefill.dimensions} placeholder="Ø, longueur…" maxLength={160} /></label>
+        <label>Tension<input name="tension" defaultValue={prefill.tension} placeholder="230 V, 400 V…" maxLength={60} /></label>
+        <label>Puissance<input name="puissance" defaultValue={prefill.puissance} placeholder="kW / W" maxLength={60} /></label>
+        <label>Quantité<input name="quantite" type="number" defaultValue={prefill.quantite} min={1} placeholder="1" /></label>
       </div>
       <label>
         Décrivez votre projet *
-        <textarea name="message" placeholder="Application, fluide ou matière à chauffer, température visée…" rows={4} maxLength={4000} required {...fieldProps(fieldErrors, 'message')} />
+        <textarea name="message" defaultValue={prefill.message} placeholder="Application, fluide ou matière à chauffer, température visée…" rows={4} maxLength={4000} required {...fieldProps(fieldErrors, 'message')} />
         <FieldError errors={fieldErrors} name="message" />
       </label>
       <label className="file-input">

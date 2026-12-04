@@ -4,6 +4,7 @@ import { Barlow, Barlow_Condensed } from 'next/font/google'
 import { Motion } from '@/components/motion'
 import { ClickTracking } from '@/components/click-tracking'
 import { publicEmail } from '@/lib/contact'
+import { Intro } from '@/components/intro'
 import { isIndexable, siteName, siteUrl } from '@/lib/site'
 import './globals.css'
 
@@ -75,6 +76,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <body>
+        <Intro />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }} />
         {children}
         <Motion />

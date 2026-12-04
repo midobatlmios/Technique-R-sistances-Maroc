@@ -6,7 +6,7 @@
 export const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? ''
 export const umamiScriptSrc = process.env.NEXT_PUBLIC_UMAMI_SRC || 'https://cloud.umami.is/script.js'
 
-export type TrackEvent = 'appel' | 'whatsapp' | 'itineraire' | 'email' | 'clic-devis' | 'devis-envoye'
+export type TrackEvent = 'appel' | 'whatsapp' | 'itineraire' | 'email' | 'clic-devis' | 'devis-envoye' | 'configurateur'
 
 declare global {
   interface Window {

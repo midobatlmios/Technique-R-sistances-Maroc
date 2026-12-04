@@ -14,7 +14,7 @@ const logoWhite = '/logo-white.png'
 const links = [
   ['Produits', '/produits'],
   ['Machines', '/machines'],
-  ['Sur mesure', '/sur-mesure'],
+  ['Configurateur', '/configurateur'],
   ['Secteurs', '/secteurs'],
   ['L’entreprise', '/qui-sommes-nous'],
   ['Contact', '/contact'],
@@ -133,6 +133,7 @@ export function SiteFooter() {
           <div>
             <h4>Produits</h4>
             <ul className="footer-links">
+              <li><Link href="/configurateur">Configurateur en ligne</Link></li>
               <li><Link href="/produits/colliers-chauffants">Colliers chauffants</Link></li>
               <li><Link href="/produits/cartouches-chauffantes">Cartouches chauffantes</Link></li>
               <li><Link href="/produits/thermoplongeurs">Thermoplongeurs</Link></li>

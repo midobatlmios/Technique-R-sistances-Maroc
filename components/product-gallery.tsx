@@ -6,15 +6,15 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { ProductArt, type ArtKey } from '@/components/product-art'
 import type { ProductPhoto } from '@/lib/product-photos'
 
-// Product page gallery: the photos (one per angle) plus the technical drawing as the last
-// slide. Swipeable track with a counter on phones, thumbnails on larger screens, and a
+// Product page gallery: the photos (one per angle) plus, when given, the technical drawing as
+// the last slide. Swipeable track with a counter on phones, thumbnails on larger screens, and a
 // full-screen viewer for the photos.
-export function ProductGallery({ photos, art, title }: { photos: ProductPhoto[]; art: ArtKey; title: string }) {
+export function ProductGallery({ photos, art, title }: { photos: ProductPhoto[]; art?: ArtKey; title: string }) {
   const track = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const [active, setActive] = useState(0)
   const [zoomed, setZoomed] = useState(0)
-  const total = photos.length + 1 // + the drawing
+  const total = photos.length + (art ? 1 : 0) // + the drawing
 
   const goTo = useCallback((index: number) => {
     const el = track.current
@@ -75,10 +75,12 @@ export function ProductGallery({ photos, art, title }: { photos: ProductPhoto[];
               <span className="gallery-expand" aria-hidden="true"><Expand size={18} /></span>
             </button>
           ))}
-          <div className="gallery-slide gallery-drawing">
-            <ProductArt name={art} />
-            <span className="gallery-drawing-note">Schéma · cotes selon votre plan</span>
-          </div>
+          {art && (
+            <div className="gallery-slide gallery-drawing">
+              <ProductArt name={art} />
+              <span className="gallery-drawing-note">Schéma · cotes selon votre plan</span>
+            </div>
+          )}
         </div>
         <span className="gallery-count" aria-live="polite">{active + 1} / {total}</span>
       </div>
@@ -96,16 +98,18 @@ export function ProductGallery({ photos, art, title }: { photos: ProductPhoto[];
             <Image src={p.src} alt="" fill sizes="120px" className="gallery-img" />
           </button>
         ))}
-        <button
-          type="button"
-          className="gallery-thumb gallery-thumb-drawing"
-          aria-current={active === photos.length}
-          aria-label="Voir le schéma"
-          onClick={() => goTo(photos.length)}
-        >
-          <ProductArt name={art} />
-          <span>Schéma</span>
-        </button>
+        {art && (
+          <button
+            type="button"
+            className="gallery-thumb gallery-thumb-drawing"
+            aria-current={active === photos.length}
+            aria-label="Voir le schéma"
+            onClick={() => goTo(photos.length)}
+          >
+            <ProductArt name={art} />
+            <span>Schéma</span>
+          </button>
+        )}
       </div>
 
       <dialog

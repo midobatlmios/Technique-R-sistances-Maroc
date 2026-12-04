@@ -5,6 +5,7 @@ import { ArrowRight, ChevronRight, ClipboardList, Plus } from 'lucide-react'
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
 import { CtaBand, ProductCard } from '@/components/blocks'
 import { ProductArt } from '@/components/product-art'
+import { configDefs } from '@/lib/configurator'
 import { ProductGallery } from '@/components/product-gallery'
 import { getProductPhotos } from '@/lib/product-photos'
 import { QuoteForm } from '@/components/quote-form'
@@ -35,6 +36,7 @@ export default async function ProductPage({ params }: PageProps<'/produits/[slug
 
   const index = productFamilies.indexOf(product)
   const photos = getProductPhotos(product.slug)
+  const configurable = configDefs.find((d) => d.productSlug === product.slug)
   const related = product.related.map(getProduct).filter((p) => p !== undefined)
   const whatsappHref = `${contact.whatsappHref.split('?')[0]}?text=${encodeURIComponent(
     `Bonjour, je souhaite un devis pour : ${product.title}.`,
@@ -90,6 +92,11 @@ export default async function ProductPage({ params }: PageProps<'/produits/[slug
                     <WhatsAppIcon size={20} /> WhatsApp
                   </a>
                 </div>
+                {configurable && (
+                  <Link className="link-arrow product-config-link" href={`/configurateur?type=${configurable.type}`}>
+                    Configurer cette résistance en ligne <ArrowRight size={16} />
+                  </Link>
+                )}
               </div>
               {photos.length > 0 ? (
                 <ProductGallery photos={photos} art={product.art} title={product.title} />

@@ -17,8 +17,18 @@ export const metadata: Metadata = {
 }
 
 export default async function ContactPage({ searchParams }: PageProps<'/contact'>) {
-  const { produit } = await searchParams
-  const defaultProduct = typeof produit === 'string' ? getProduct(produit)?.title : undefined
+  const params = await searchParams
+  const text = (key: string, max: number) => (typeof params[key] === 'string' ? (params[key] as string).slice(0, max) : undefined)
+  const produit = text('produit', 80)
+  const defaultProduct = produit ? getProduct(produit)?.title : undefined
+  // Values sent by the online configurator (/configurateur).
+  const prefill = {
+    dimensions: text('dimensions', 160),
+    tension: text('tension', 60),
+    puissance: text('puissance', 60),
+    quantite: text('quantite', 8),
+    message: text('message', 2000),
+  }
 
   return (
     <>
@@ -59,7 +69,7 @@ export default async function ContactPage({ searchParams }: PageProps<'/contact'
                 <WhatsAppIcon size={20} /> Écrire sur WhatsApp
               </a>
             </aside>
-            <QuoteForm defaultProduct={defaultProduct} />
+            <div id="devis" className="contact-form-anchor"><QuoteForm defaultProduct={defaultProduct} prefill={prefill} /></div>
           </div>
         </section>
 
