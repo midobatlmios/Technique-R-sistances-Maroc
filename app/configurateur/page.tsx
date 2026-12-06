@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/configurateur' },
   title: 'Configurateur de résistance chauffante en ligne | Technique Résistances Maroc',
   description:
-    'Configurez votre résistance chauffante : cartouche, collier, thermoplongeur, blindée ou silicone. Plan coté en direct et devis sous 48h, Casablanca.',
+    'Configurez votre résistance chauffante ou vos isolants : dimensions, modèle et quantité. Plan coté en direct et devis sous 48h, Casablanca.',
 }
 
 export default async function ConfiguratorPage({ searchParams }: PageProps<'/configurateur'>) {

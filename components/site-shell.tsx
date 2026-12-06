@@ -6,7 +6,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowRight, Clock, FileDown, Mail, MapPin, Menu, Navigation as RouteIcon, Phone, X } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/whatsapp-icon'
+import { KhatamStar, ZelligeLines } from '@/components/zellige'
 import { contact, publicEmail } from '@/lib/contact'
+import { mainFamilies } from '@/lib/products'
 
 const logoRed = '/logo-red.png'
 const logoWhite = '/logo-white.png'
@@ -98,6 +100,7 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+        <ZelligeLines id="zellige-header" tile={84} className="header-zellige" />
       </header>
     </>
   )
@@ -122,6 +125,7 @@ export function SiteFooter() {
     <>
       <FloatingContact />
       <footer className="site-footer">
+        <ZelligeLines id="zellige-footer" tile={150} className="footer-zellige" />
         <div className="container footer-grid">
           <div className="footer-brand">
             <Image src={logoWhite} alt="Technique Résistances Maroc" width={72} height={79} />
@@ -134,12 +138,9 @@ export function SiteFooter() {
             <h4>Produits</h4>
             <ul className="footer-links">
               <li><Link href="/configurateur">Configurateur en ligne</Link></li>
-              <li><Link href="/produits/colliers-chauffants">Colliers chauffants</Link></li>
-              <li><Link href="/produits/cartouches-chauffantes">Cartouches chauffantes</Link></li>
-              <li><Link href="/produits/thermoplongeurs">Thermoplongeurs</Link></li>
-              <li><Link href="/produits/resistances-blindees-ailettes">Résistances blindées</Link></li>
-              <li><Link href="/produits/infrarouge-quartz">Infrarouge et quartz</Link></li>
-              <li><Link href="/produits/accessoires-regulation">Accessoires et régulation</Link></li>
+              {mainFamilies.map((p) => (
+                <li key={p.slug}><Link href={`/produits/${p.slug}`}>{p.title}</Link></li>
+              ))}
             </ul>
           </div>
           <div>
@@ -168,7 +169,7 @@ export function SiteFooter() {
             <span className="footer-legal">
               <Link href="/mentions-legales">Mentions légales</Link>
               <Link href="/confidentialite">Confidentialité</Link>
-              <span>Fabriqué au Maroc</span>
+              <span className="made-in"><KhatamStar size={13} /> Fabriqué au Maroc</span>
             </span>
           </div>
         </div>

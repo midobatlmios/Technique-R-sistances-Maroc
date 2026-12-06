@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Info } from 'lucide-react'
+import Image from 'next/image'
 import { ConfigDrawing } from '@/components/config-drawing'
+import { ProductArt } from '@/components/product-art'
+import { getConfigPhoto } from '@/lib/product-photos'
+import { getProduct } from '@/lib/products'
 import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { contact } from '@/lib/contact'
 import { track } from '@/lib/track'
@@ -14,9 +18,12 @@ import {
   defaultConfig,
   describe,
   formatNumber,
+  getModels,
   quoteHref,
   voltages,
   whatsappText,
+  withChoice,
+  withModel,
   type Config,
   type ConfigType,
   type NumberField,
@@ -97,7 +104,10 @@ export function Configurator({ initial }: { initial: Config }) {
     return () => mq.removeEventListener('change', sync)
   }, [])
   const { def, current, load } = computed(config)
-  const { dims, option } = describe(config)
+  const { dims, option, model } = describe(config)
+  const models = getModels(def)
+  const family = getProduct(def.productSlug)
+  const photo = getConfigPhoto(def.productSlug, config.model)
 
   // Keep the URL in sync, so a configuration can be shared or bookmarked.
   useEffect(() => {
@@ -115,7 +125,7 @@ export function Configurator({ initial }: { initial: Config }) {
     touched.current = true
     setConfig((c) => ({ ...defaultConfig(type), voltage: c.voltage, quantity: c.quantity }))
   }
-  const powerField: NumberField = { key: 'p', label: 'Puissance', short: 'P', unit: 'W', ...def.power }
+  const powerField: NumberField | undefined = def.power && { key: 'p', label: 'Puissance', short: 'P', unit: 'W', ...def.power }
   const whatsappHref = `${contact.whatsappHref.split('?')[0]}?text=${encodeURIComponent(whatsappText(config))}`
 
   return (
@@ -125,16 +135,36 @@ export function Configurator({ initial }: { initial: Config }) {
           <ConfigDrawing config={config} compact={compact} />
         </div>
         <dl className="cfg-sheet" aria-live="polite">
+          {model && <div><dt>Modèle</dt><dd>{model.name}</dd></div>}
           <div><dt>Dimensions</dt><dd>{dims}{option ? ` · ${option}` : ''}</dd></div>
-          <div><dt>Alimentation</dt><dd>{config.voltage} · {formatNumber(config.power, 0)} W</dd></div>
+          {def.power && <div><dt>Alimentation</dt><dd>{config.voltage} · {formatNumber(config.power, 0)} W</dd></div>}
           {current !== undefined && <div><dt>Intensité</dt><dd>≈ {formatNumber(current, 2)} A</dd></div>}
           {load !== undefined && <div><dt>Charge surfacique</dt><dd>≈ {formatNumber(load, 2)} W/cm²</dd></div>}
         </dl>
+        {/* Photo of the chosen product and model (client's photos, see lib/product-photos.ts); drawing until then. */}
+        {family && (
+          <figure className="cfg-photo">
+            <div className="cfg-photo-img">
+              {photo ? (
+                <Image key={photo.src} className="photo-fill" src={photo.src} alt={photo.alt} fill sizes="200px" />
+              ) : (
+                <ProductArt name={model?.art ?? family.art} />
+              )}
+            </div>
+            <figcaption>
+              <strong>{model?.name ?? family.title}</strong>
+              <span>{photo ? family.title : 'Illustration · photo du produit à venir'}</span>
+              <Link href={model ? `/produits/${family.slug}/${model.slug}` : `/produits/${family.slug}`}>
+                Voir la fiche <ArrowRight size={14} />
+              </Link>
+            </figcaption>
+          </figure>
+        )}
       </div>
 
       <div className="cfg-panel">
         <fieldset className="cfg-types">
-          <legend>1. Type de résistance</legend>
+          <legend>1. Produit</legend>
           <div>
             {configDefs.map((d, i) => (
               <button
@@ -152,18 +182,40 @@ export function Configurator({ initial }: { initial: Config }) {
           <p className="cfg-hint">{def.hint}</p>
         </fieldset>
 
+        {models.length > 1 && (
+          <div className="cfg-group cfg-models">
+            <h3>2. Modèle</h3>
+            <Pills
+              label="Modèle"
+              options={models.map((m) => ({ value: m.slug, label: m.name }))}
+              value={config.model}
+              onChange={(v) => { touched.current = true; setConfig((c) => withModel(c, v)) }}
+            />
+            {model && (
+              <p className="cfg-hint">
+                {model.text}{' '}
+                <Link href={`/produits/${def.productSlug}/${model.slug}`}>Voir la fiche du modèle</Link>
+              </p>
+            )}
+          </div>
+        )}
+
         <div className="cfg-group">
-          <h3>2. Dimensions</h3>
+          <h3>{models.length > 1 ? 3 : 2}. Dimensions</h3>
           {def.dims.map((f) => (
             <NumberControl key={f.key} field={f} value={config.values[f.key]} onChange={(n) => update({ values: { ...config.values, [f.key]: n } })} />
           ))}
-          {def.choice && <Pills label={def.choice.label} options={def.choice.options} value={config.choice} onChange={(v) => update({ choice: v })} />}
+          {def.choice && <Pills label={def.choice.label} options={def.choice.options} value={config.choice} onChange={(v) => { touched.current = true; setConfig((c) => withChoice(c, v)) }} />}
         </div>
 
         <div className="cfg-group">
-          <h3>3. Alimentation</h3>
-          <Pills label="Tension" options={voltages.map((v) => ({ value: v.value, label: v.value }))} value={config.voltage} onChange={(v) => update({ voltage: v })} />
-          <NumberControl field={powerField} value={config.power} onChange={(n) => update({ power: n })} />
+          <h3>{models.length > 1 ? 4 : 3}. {powerField ? 'Alimentation' : 'Quantité'}</h3>
+          {powerField && (
+            <>
+              <Pills label="Tension" options={voltages.map((v) => ({ value: v.value, label: v.value }))} value={config.voltage} onChange={(v) => update({ voltage: v })} />
+              <NumberControl field={powerField} value={config.power} onChange={(n) => update({ power: n })} />
+            </>
+          )}
           <div className="cfg-control cfg-qty">
             <label htmlFor="cfg-q">Quantité</label>
             <span className="cfg-number">

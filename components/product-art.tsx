@@ -16,6 +16,7 @@ export type ArtKey =
   | 'infrarouge'
   | 'silicone'
   | 'isolation'
+  | 'sonde'
   | 'accessoires'
   | 'consommables'
 
@@ -113,6 +114,16 @@ const art: Record<ArtKey, ReactNode> = {
       <rect x="132" y="40" width="10" height="80" rx="2" fill={R} />
     </>
   ),
+  sonde: (
+    <>
+      <rect x="22" y="70" width="104" height="10" rx="5" fill={M} stroke={K} strokeWidth="2.5" />
+      <circle cx="28" cy="75" r="3" fill={R} />
+      <path d="M126 64 h14 l6 11 -6 11 h-14z" fill={L} stroke={K} strokeWidth="2.5" />
+      <rect x="146" y="68" width="12" height="14" fill={M} stroke={K} strokeWidth="2" />
+      <path d="M158 75 c14 0 14 30 24 40" fill="none" stroke={K} strokeWidth="4" strokeLinecap="round" />
+      <path d="M158 75 c14 0 14 30 24 40" fill="none" stroke={R} strokeWidth="1.5" />
+    </>
+  ),
   accessoires: (
     <>
       <rect x="30" y="36" width="64" height="64" rx="6" fill={L} stroke={K} strokeWidth="2.5" />
@@ -172,6 +183,7 @@ const dims: Partial<Record<ArtKey, ReactNode>> = {
   infrarouge: <>{H(20, 180, 138, 'L')}</>,
   silicone: <>{H(36, 174, 20, 'L')}</>,
   isolation: <>{H(30, 172, 136, 'L')}{V(188, 48, 112, 'Ø')}</>,
+  sonde: <>{H(22, 126, 52, 'L')}{V(12, 70, 80, 'Ø')}</>,
 }
 
 export function ProductArt({ name }: { name: ArtKey }) {

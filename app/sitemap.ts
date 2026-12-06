@@ -14,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/secteurs', priority: 0.7 },
     { path: '/qui-sommes-nous', priority: 0.6 },
     ...productFamilies.map((p) => ({ path: `/produits/${p.slug}`, priority: 0.8 })),
+    ...productFamilies.flatMap((p) =>
+      p.variants.map((t) => ({ path: `/produits/${p.slug}/${t.slug}`, priority: 0.7 })),
+    ),
     { path: '/mentions-legales', priority: 0.2 },
     { path: '/confidentialite', priority: 0.2 },
   ]

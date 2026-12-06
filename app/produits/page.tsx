@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
+import { mainFamilies } from '@/lib/products'
 import { FileText, Ruler, Zap } from 'lucide-react'
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
-import { CtaBand, PageHeader, ProductGrid } from '@/components/blocks'
+import { AccessoryGrid, CtaBand, PageHeader, ProductGrid } from '@/components/blocks'
 import { photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/produits' },
-  title: 'Produits : colliers, cartouches, thermoplongeurs | Technique Résistances Maroc',
+  title: 'Produits : colliers, résistances blindées, cartouches | Technique Résistances Maroc',
   description:
-    'Colliers chauffants, thermoplongeurs, résistances blindées, cartouches, infrarouge, silicone : 11 familles de produits fabriqués à Casablanca.',
+    `Colliers mica et céramique, résistances chauffantes, barillets, résistances blindées, isolants, cartouches : ${mainFamilies.length} produits fabriqués à Casablanca.`,
 }
 
 const requestInfo = [
@@ -26,7 +27,7 @@ export default function ProductsPage() {
           crumb="Produits"
           title="Nos résistances"
           accent="et articles chauffants"
-          description="11 familles de produits pour chauffer l’air, les liquides et les surfaces, en standard ou fabriqués sur mesure d’après votre plan."
+          description={`${mainFamilies.length} produits, chacun en plusieurs modèles, pour chauffer l’air, les liquides et les surfaces, en standard ou fabriqués sur mesure d’après votre plan.`}
           image={photos.tubular}
         />
 
@@ -35,7 +36,7 @@ export default function ProductsPage() {
             <div className="section-head">
               <div>
                 <span className="kicker">Catalogue</span>
-                <h2>Choisissez votre famille de produits</h2>
+                <h2>Choisissez votre produit</h2>
               </div>
               <p>
                 Chaque élément peut être adapté en dimensions, puissance, tension et type de
@@ -43,6 +44,19 @@ export default function ProductsPage() {
               </p>
             </div>
             <ProductGrid />
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="accessoires">
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="kicker">Également disponibles</span>
+                <h2 id="accessoires">Accessoires et consommables</h2>
+              </div>
+              <p>Pour installer, réguler et entretenir vos équipements chauffants.</p>
+            </div>
+            <AccessoryGrid />
           </div>
         </section>
 

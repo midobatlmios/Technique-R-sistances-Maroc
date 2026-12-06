@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ChevronRight, ClipboardList, Plus } from 'lucide-react'
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
-import { CtaBand, ProductCard } from '@/components/blocks'
+import { CtaBand, ProductCard, TypeCard } from '@/components/blocks'
 import { ProductArt } from '@/components/product-art'
 import { configDefs } from '@/lib/configurator'
 import { ProductGallery } from '@/components/product-gallery'
@@ -11,7 +11,7 @@ import { getProductPhotos } from '@/lib/product-photos'
 import { QuoteForm } from '@/components/quote-form'
 import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { contact } from '@/lib/contact'
-import { getProduct, productFamilies } from '@/lib/products'
+import { getProduct, mainFamilies, productFamilies } from '@/lib/products'
 import { siteUrl } from '@/lib/site'
 
 export const dynamicParams = false
@@ -34,7 +34,8 @@ export default async function ProductPage({ params }: PageProps<'/produits/[slug
   const product = getProduct((await params).slug)
   if (!product) notFound()
 
-  const index = productFamilies.indexOf(product)
+  const index = mainFamilies.indexOf(product)
+  const label = index >= 0 ? `Produit ${String(index + 1).padStart(2, '0')}` : 'Accessoires'
   const photos = getProductPhotos(product.slug)
   const configurable = configDefs.find((d) => d.productSlug === product.slug)
   const related = product.related.map(getProduct).filter((p) => p !== undefined)
@@ -80,7 +81,7 @@ export default async function ProductPage({ params }: PageProps<'/produits/[slug
             </nav>
             <div className="product-hero-grid">
               <div>
-                <span className="kicker">Famille {String(index + 1).padStart(2, '0')} · Fabrication sur mesure</span>
+                <span className="kicker">{label} · {index >= 0 ? 'Fabrication sur mesure' : 'Fourniture'}</span>
                 <h1>{product.title}</h1>
                 <p className="product-hero-intro">{product.intro}</p>
                 <ul className="product-tags product-hero-tags">
@@ -110,12 +111,29 @@ export default async function ProductPage({ params }: PageProps<'/produits/[slug
           </div>
         </section>
 
-        <section className="section">
+        {product.variants.length > 0 && (
+        <section className="section product-types" aria-labelledby="modeles">
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="kicker">{product.variants.length} modèle{product.variants.length > 1 ? 's' : ''}</span>
+                <h2 id="modeles">Choisissez votre modèle</h2>
+              </div>
+              <p>Chaque modèle est fabriqué sur mesure. Ouvrez sa fiche pour demander un devis.</p>
+            </div>
+            <div className="product-grid product-grid-3">
+              {product.variants.map((type) => <TypeCard family={product} type={type} key={type.slug} />)}
+            </div>
+          </div>
+        </section>
+        )}
+
+        <section className="section section-alt">
           <div className="container product-details">
             <div className="datasheet">
               <div className="datasheet-head">
                 <h2>Fiche technique</h2>
-                <span>Famille {String(index + 1).padStart(2, '0')} / {String(productFamilies.length).padStart(2, '0')}</span>
+                <span>{index >= 0 ? `${label} / ${String(mainFamilies.length).padStart(2, '0')}` : label}</span>
               </div>
               <table>
                 <tbody>
@@ -123,16 +141,19 @@ export default async function ProductPage({ params }: PageProps<'/produits/[slug
                     <th scope="row">Désignation</th>
                     <td>{product.title}</td>
                   </tr>
-                  <tr>
+                  {product.variants.length > 0 && <tr>
                     <th scope="row">Modèles</th>
                     <td>
                       <dl className="datasheet-models">
-                        {product.variants.map(({ name, text }) => (
-                          <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+                        {product.variants.map(({ slug, name, text }) => (
+                          <div key={slug}>
+                            <dt><Link href={`/produits/${product.slug}/${slug}`}>{name}</Link></dt>
+                            <dd>{text}</dd>
+                          </div>
                         ))}
                       </dl>
                     </td>
-                  </tr>
+                  </tr>}
                   <tr>
                     <th scope="row">Exécutions</th>
                     <td>{product.tags.join(' · ')}</td>
@@ -171,7 +192,7 @@ export default async function ProductPage({ params }: PageProps<'/produits/[slug
           </div>
         </section>
 
-        <section className="section section-alt">
+        <section className="section">
           <div className="container product-faq-quote">
             <div>
               <span className="kicker">Questions fréquentes</span>
@@ -191,7 +212,7 @@ export default async function ProductPage({ params }: PageProps<'/produits/[slug
           </div>
         </section>
 
-        <section className="section">
+        <section className="section section-alt">
           <div className="container">
             <div className="section-head">
               <div>

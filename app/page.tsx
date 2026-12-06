@@ -10,6 +10,7 @@ import { MapSection } from '@/components/map-section'
 import { ReferencesMarquee } from '@/components/references'
 import { visibleReferences } from '@/lib/references'
 import { Photo } from '@/components/photo'
+import { Arch } from '@/components/arch'
 import { machines, photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export default function HomePage() {
                 <span className="hero-line">pour l’industrie</span>
               </h1>
               <p className="hero-lead">
-                Colliers, cartouches, thermoplongeurs, résistances blindées et machines industrielles,
+                Colliers, résistances blindées, thermoplongeurs, cartouches et machines industrielles,
                 conçus et fabriqués dans notre atelier de Tit Mellil, Casablanca.
               </p>
               <div className="hero-actions">
@@ -123,8 +124,10 @@ export default function HomePage() {
 
         <section className="section">
           <div className="container split">
-            <div className="split-photo">
-              <Photo id={photos.furnaceWorker} sizes="(max-width: 900px) 100vw, 600px" />
+            <div className="split-photo is-arched">
+              <Arch id="arch-home">
+                <Photo id={photos.furnaceWorker} sizes="(max-width: 900px) 100vw, 600px" />
+              </Arch>
               <div className="split-badge">
                 <strong>2006</strong>
                 <span>Atelier à Tit Mellil</span>

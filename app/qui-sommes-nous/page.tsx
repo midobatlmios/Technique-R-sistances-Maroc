@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Gauge, ShieldCheck, Wrench } from 'lucide-rea
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
 import { CtaBand, PageHeader } from '@/components/blocks'
 import { Photo } from '@/components/photo'
+import { Arch } from '@/components/arch'
 import { photos } from '@/lib/catalogue'
 
 export const metadata: Metadata = {
@@ -34,8 +35,10 @@ export default function AboutPage() {
 
         <section className="section">
           <div className="container split">
-            <div className="split-photo">
-              <Photo id={photos.furnaceWorker} sizes="(max-width: 900px) 100vw, 600px" />
+            <div className="split-photo is-arched">
+              <Arch id="arch-entreprise">
+                <Photo id={photos.furnaceWorker} sizes="(max-width: 900px) 100vw, 600px" />
+              </Arch>
               <div className="split-badge">
                 <strong>2006</strong>
                 <span>Création de l’entreprise</span>

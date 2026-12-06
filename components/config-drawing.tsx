@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, type ReactNode } from 'react'
-import { formatNumber, getDef, type Config } from '@/lib/configurator'
+import { formatNumber, resolveDef, type Config, type DrawingKey } from '@/lib/configurator'
 
 // Live technical drawing of the configured heating element, on a dark "plan" background.
 // Proportions follow the entered dimensions (log scale, so 30 mm and 1000 mm both fit),
@@ -96,7 +96,7 @@ function collier(c: Config, heat: string): ReactNode {
   const hgt = logMap(w, 20, 200, 42, 128)
   const cx = 310
   const top = 172 - hgt / 2
-  const ceramic = c.choice === 'ceramique'
+  const ceramic = c.choice === 'ceramique' || c.type === 'collier-ceramique'
   const angles = ceramic ? [-1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2] : [-1.05, -0.35, 0.35, 1.05]
   const by = top + ry + hgt / 2 - 12
   return (
@@ -123,6 +123,39 @@ function collier(c: Config, heat: string): ReactNode {
       <path d={`M${cx - 7} ${by + 26} l-8 60 M${cx + 7} ${by + 26} l8 60`} stroke={OUT} strokeWidth={2.5} strokeLinecap="round" />
       <HDim x1={cx - rx + 12} x2={cx + rx - 12} y={top - ry - 30} from={top} label={`Ø int. ${mm(d)}`} />
       <VDim y1={top} y2={top + hgt} x={cx + rx + 40} from={cx + rx} label={mm(w)} />
+    </>
+  )
+}
+
+// Barillet: upright cylinder with heating bands, a base collar and two terminals on top.
+function barillet(c: Config, heat: string): ReactNode {
+  const { d, h } = c.values
+  // Rounded so the server and the browser produce exactly the same coordinates (no hydration mismatch).
+  const r = (n: number) => Math.round(n * 10) / 10
+  const rx = r(logMap(d, 20, 200, 60, 140))
+  const ry = r(rx * 0.28)
+  const hgt = r(logMap(h, 20, 300, 70, 190))
+  const cx = 300
+  const top = r(182 - hgt / 2)
+  const bands = Math.max(2, Math.min(5, Math.round(hgt / 40)))
+  const collar = r(rx * 0.6)
+  return (
+    <>
+      <path d={`M${cx - collar} ${top + hgt} v22 A${collar} ${r(collar * 0.28)} 0 0 0 ${cx + collar} ${top + hgt + 22} V${top + hgt}`} fill={BODY2} stroke={OUT} strokeWidth={2} />
+      <path d={`M${cx - rx} ${top} v${hgt} A${rx} ${ry} 0 0 0 ${cx + rx} ${top + hgt} V${top}`} fill={BODY} stroke={OUT} strokeWidth={2} />
+      {Array.from({ length: bands }, (_, i) => {
+        const y = r(top + (hgt * (i + 1)) / (bands + 1))
+        return <path key={i} className="cfg-heat" d={`M${cx - rx + 3} ${y} A${rx} ${ry} 0 0 0 ${cx + rx - 3} ${y}`} fill="none" stroke={heat} strokeWidth={2.4} />
+      })}
+      <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill={BODY2} stroke={OUT} strokeWidth={2} />
+      {[-0.32, 0.32].map((k) => (
+        <g key={k}>
+          <path d={`M${cx + rx * k} ${top - 2} v-30`} stroke={OUT} strokeWidth={4} strokeLinecap="round" />
+          <circle cx={cx + rx * k} cy={top - 36} r={4} fill={heat} />
+        </g>
+      ))}
+      <HDim x1={cx - rx} x2={cx + rx} y={top + hgt + ry + 58} from={top + hgt} label={`Ø ${mm(d)}`} />
+      <VDim y1={top} y2={top + hgt} x={cx + rx + 44} from={cx + rx} label={`H = ${mm(h)}`} />
     </>
   )
 }
@@ -182,7 +215,7 @@ function blindee(c: Config, heat: string): ReactNode {
     dim = <HDim x1={xs} x2={xs + len} y={cy + sw / 2 + 50} from={cy + sw / 2} label={`L dév. = ${mm(l)}`} />
     topLeg = { x: xs + len * 0.7, y: cy - sw / 2 }
   } else {
-    const legs = c.choice === 'u' ? 2 : 4
+    const legs = c.choice === 'w' ? 4 : 2 // U by default; W only in the home preview
     const r = legs === 2 ? 38 : 22
     const leg = logMap(l / legs, 200 / legs, 3000 / legs, 140, 370)
     const xs = (W - leg - r) / 2 - 10
@@ -246,10 +279,92 @@ function silicone(c: Config, heat: string): ReactNode {
   )
 }
 
-const drawings = { cartouche, collier, thermoplongeur, blindee, silicone }
+// Insulation mat: quilted panel with stitching and fastening straps (not heated: no red wire).
+function isolation(c: Config): ReactNode {
+  const { l, w } = c.values
+  const wp = logMap(l, 100, 3000, 180, 420)
+  const hp = logMap(w, 50, 2000, 90, 220)
+  const x0 = (W - wp) / 2 - 10
+  const y0 = 165 - hp / 2
+  const cols = Math.max(2, Math.round(wp / 70))
+  const rows = Math.max(1, Math.round(hp / 70))
+  const stitches: string[] = []
+  for (let i = 1; i < cols; i++) stitches.push(`M${x0 + (i * wp) / cols} ${y0 + 6} V${y0 + hp - 6}`)
+  for (let j = 1; j < rows; j++) stitches.push(`M${x0 + 6} ${y0 + (j * hp) / rows} H${x0 + wp - 6}`)
+  const straps = [0.25, 0.75].map((t) => y0 + hp * t)
+  return (
+    <>
+      <rect x={x0} y={y0} width={wp} height={hp} rx={12} fill={BODY2} stroke={OUT} strokeWidth={2} />
+      <rect x={x0 + 7} y={y0 + 7} width={wp - 14} height={hp - 14} rx={8} fill="none" stroke={DIM} strokeWidth={1} strokeDasharray="5 4" />
+      <path d={stitches.join(' ')} fill="none" stroke={DIM} strokeWidth={1} strokeDasharray="5 4" />
+      {straps.map((y) => (
+        <g key={y}>
+          <rect x={x0 + wp - 4} y={y - 7} width={34} height={14} rx={3} fill={BODY} stroke={OUT} strokeWidth={1.5} />
+          <rect x={x0 + wp + 22} y={y - 10} width={12} height={20} rx={2} fill="none" stroke={OUT} strokeWidth={1.5} />
+        </g>
+      ))}
+      <HDim x1={x0} x2={x0 + wp} y={y0 + hp + 44} from={y0 + hp} label={`L = ${mm(l)}`} />
+      <VDim y1={y0} y2={y0 + hp} x={x0 - 40} from={x0} label={mm(w)} />
+    </>
+  )
+}
+
+// Thermocouple / probe: sheath with the measuring tip, the fixation set by the model, and the cable.
+function sonde(c: Config, heat: string): ReactNode {
+  const { d, l, c: cable } = c.values
+  const r = (n: number) => Math.round(n * 10) / 10
+  const len = r(logMap(l, 20, 1000, 120, 300))
+  const h = r(linMap(d, 1, 12, 6, 26))
+  const fix = c.choice
+  const fixW = fix === 'souple' ? 0 : fix === 'tete' ? 60 : fix === 'baionnette' ? 30 : 40
+  const tail = r(logMap(cable, 100, 5000, 60, 150))
+  const x0 = r((W - len - fixW - tail) / 2)
+  const cy = 170
+  const xe = x0 + len
+  let fitting: ReactNode = null
+  if (fix === 'visser') {
+    fitting = (
+      <>
+        {Array.from({ length: 4 }, (_, i) => <path key={i} d={`M${xe + 2 + i * 4} ${cy - h / 2 - 6} l4 ${h + 12}`} stroke={OUT} strokeWidth={1.2} />)}
+        <path d={`M${xe + 20} ${cy - 20} h14 l6 20 -6 20 h-14z`} fill={BODY} stroke={OUT} strokeWidth={2} />
+      </>
+    )
+  } else if (fix === 'baionnette') {
+    fitting = (
+      <>
+        <path d={`M${xe - 50} ${cy} c4 -16 8 16 12 0 s8 16 12 0 s8 16 12 0 s8 16 12 0`} fill="none" stroke={OUT} strokeWidth={1.6} />
+        <rect x={xe} y={cy - 16} width={30} height={32} rx={3} fill={BODY} stroke={OUT} strokeWidth={2} />
+        <path d={`M${xe + 6} ${cy - 16} v-8 M${xe + 24} ${cy + 16} v8`} stroke={OUT} strokeWidth={3} strokeLinecap="round" />
+      </>
+    )
+  } else if (fix === 'tete') {
+    fitting = (
+      <>
+        <rect x={xe} y={cy - 8} width={14} height={16} fill={BODY2} stroke={OUT} strokeWidth={2} />
+        <rect x={xe + 14} y={cy - 26} width={46} height={52} rx={8} fill={BODY} stroke={OUT} strokeWidth={2} />
+        <circle cx={xe + 37} cy={cy} r={8} fill={BODY2} stroke={OUT} strokeWidth={1.5} />
+      </>
+    )
+  }
+  const xc = xe + fixW
+  return (
+    <>
+      <rect x={x0} y={r(cy - h / 2)} width={len} height={h} rx={h / 2} fill={BODY2} stroke={OUT} strokeWidth={2} />
+      <circle className="cfg-heat" cx={x0 + h / 2 + 3} cy={cy} r={Math.max(2.5, h / 4)} fill={heat} />
+      {fitting}
+      <path d={`M${xc} ${cy} c${r(tail * 0.4)} 0 ${r(tail * 0.4)} 70 ${tail} 80`} fill="none" stroke={OUT} strokeWidth={4} strokeLinecap="round" />
+      <text x={xc + tail} y={cy + 104} textAnchor="end" className="cfg-note">Câble {mm(cable)}</text>
+      <HDim x1={x0} x2={xe} y={cy + h / 2 + 50} from={cy + h / 2} label={`L = ${mm(l)}`} />
+      <path d={`M${x0 + len * 0.4} ${cy - h / 2 - 4} l18 -40 h22`} fill="none" stroke={DIM} strokeWidth={1} />
+      <Label x={x0 + len * 0.4 + 64} y={cy - h / 2 - 44} text={`Ø ${formatNumber(d)} mm`} />
+    </>
+  )
+}
+
+const drawings: Record<DrawingKey, (c: Config, heat: string) => ReactNode> = { cartouche, collier, barillet, thermoplongeur, blindee, silicone, isolation, sonde }
 
 export function ConfigDrawing({ config, compact = false }: { config: Config; compact?: boolean }) {
-  const def = getDef(config.type)!
+  const def = resolveDef(config)
   const heat = HEAT
   return (
     <svg
@@ -263,7 +378,7 @@ export function ConfigDrawing({ config, compact = false }: { config: Config; com
           <path d="M0 1 L9 5 L0 9z" fill={DIM} />
         </marker>
       </defs>
-      <TextScale.Provider value={compact ? 1.7 : 1}>{drawings[config.type](config, heat)}</TextScale.Provider>
+      <TextScale.Provider value={compact ? 1.7 : 1}>{drawings[def.drawing](config, heat)}</TextScale.Provider>
       {!compact && (
       <g className="cfg-title-block">
         <rect x={W - 214} y={H - 66} width={200} height={54} fill="#0d0d0d" stroke={DIM} strokeWidth={1} />
