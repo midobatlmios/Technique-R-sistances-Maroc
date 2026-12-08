@@ -188,10 +188,11 @@ const allDefs: ConfigDef[] = [
     ],
     // Not a heating element: no "Alimentation" step. The model sets the fixation drawn on the plan.
     models: {
-      'thermocouples-a-visser': { choice: 'visser' },
-      'thermocouples-baionnette': { choice: 'baionnette' },
-      'thermocouples-chemises': { choice: 'souple' },
-      'sondes-pt100': { choice: 'tete' },
+      // K, J, PT100 and PT1000 share the same body: drawn with a connection head, like the photo.
+      'thermocouples-type-k': { choice: 'tete' },
+      'thermocouples-type-j': { choice: 'tete' },
+      'thermocouples-type-pt100': { choice: 'tete' },
+      'thermocouples-type-pt1000': { choice: 'tete' },
     },
   },
 ]

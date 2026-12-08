@@ -240,14 +240,14 @@ const allFamilies: Product[] = [
     intro:
       'Le thermocouple ou la sonde mesure la température au plus près de la chauffe et la transmet au régulateur. Nous les fabriquons à la longueur, au diamètre et à la fixation de votre équipement.',
     variants: [
-      { slug: 'thermocouples-type-k', name: 'Thermocouples type K', text: 'Se vissent dans un taraudage de la pièce à contrôler.' },
-      { slug: 'thermocouples-type-j', name: 'Thermocouples type J', text: 'Fixation rapide sur moules, fourreaux et buses.' },
-      { slug: 'thermocouples-type-pt100', name: 'Thermocouples type pt100', text: 'Gaine fine et souple, pour atteindre les points de mesure difficiles.' },
-      { slug: 'thermocouples-type-pt1000', name: 'Thermocouples type PT1000', text: 'Pour une mesure précise dans les bains, cuves et process.' },
+      { slug: 'thermocouples-type-k', name: 'Thermocouples type K', text: 'Couple nickel-chrome / nickel-aluminium. Le plus polyvalent, pour une large plage de températures : fours, étuves, process.' },
+      { slug: 'thermocouples-type-j', name: 'Thermocouples type J', text: 'Couple fer / constantan. Très utilisé en plasturgie, sur les moules, fourreaux et buses.' },
+      { slug: 'thermocouples-type-pt100', name: 'Sondes PT100', text: 'Sonde à résistance de platine, 100 Ω à 0 °C. Pour une mesure précise et stable dans les bains, cuves et process.' },
+      { slug: 'thermocouples-type-pt1000', name: 'Sondes PT1000', text: 'Sonde à résistance de platine, 1 000 Ω à 0 °C. Moins sensible à la longueur du câble que la PT100.' },
     ],
     applications: ['Moules et outillages', 'Fourreaux et buses de presses', 'Bains et cuves', 'Fours et étuves'],
     sectors: ['Plasturgie', 'Traitement de surface', 'Industries à process chauffant'],
-    quoteInfo: ['Type de capteur (thermocouple J, K ou sonde PT100)', 'Diamètre et longueur de la canne', 'Type de fixation', 'Longueur et type du câble', 'Quantité', 'Photo ou plan de la pièce'],
+    quoteInfo: ['Type de capteur (thermocouple J, K ou sonde PT100, PT1000)', 'Diamètre et longueur de la canne', 'Type de fixation', 'Longueur et type du câble', 'Quantité', 'Photo ou plan de la pièce'],
     faq: [
       { q: 'Pouvez-vous reproduire un thermocouple existant ?', a: 'Oui. Envoyez-nous une photo avec ses dimensions et sa référence, ou apportez la pièce.' },
       { q: 'Fournissez-vous aussi le régulateur ?', a: 'Oui, nous pouvons fournir l’ensemble : élément chauffant, thermocouple ou sonde, et régulateur.' },

@@ -6,7 +6,7 @@ import { ArrowRight, Info } from 'lucide-react'
 import Image from 'next/image'
 import { ConfigDrawing } from '@/components/config-drawing'
 import { ProductArt } from '@/components/product-art'
-import { getConfigPhoto } from '@/lib/product-photos'
+import { getConfigPhoto, getTypePhotos } from '@/lib/product-photos'
 import { getProduct } from '@/lib/products'
 import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { contact } from '@/lib/contact'
@@ -95,6 +95,8 @@ export function Configurator({ initial }: { initial: Config }) {
   const [config, setConfig] = useState<Config>(initial)
   const touched = useRef(false)
   const [compact, setCompact] = useState(false)
+  // Main area: the photo when a product or model is picked, the plan as soon as a dimension changes.
+  const [view, setView] = useState<'photo' | 'plan'>('photo')
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 640px)')
@@ -108,6 +110,8 @@ export function Configurator({ initial }: { initial: Config }) {
   const models = getModels(def)
   const family = getProduct(def.productSlug)
   const photo = getConfigPhoto(def.productSlug, config.model)
+  const showPhoto = photo !== undefined && view === 'photo'
+  const isModelPhoto = getTypePhotos(def.productSlug, config.model).length > 0
 
   // Keep the URL in sync, so a configuration can be shared or bookmarked.
   useEffect(() => {
@@ -123,6 +127,7 @@ export function Configurator({ initial }: { initial: Config }) {
   const pickType = (type: ConfigType) => {
     if (type === config.type) return
     touched.current = true
+    setView('photo')
     setConfig((c) => ({ ...defaultConfig(type), voltage: c.voltage, quantity: c.quantity }))
   }
   const powerField: NumberField | undefined = def.power && { key: 'p', label: 'Puissance', short: 'P', unit: 'W', ...def.power }
@@ -131,8 +136,28 @@ export function Configurator({ initial }: { initial: Config }) {
   return (
     <div className="cfg">
       <div className="cfg-stage">
-        <div className="cfg-plan">
-          <ConfigDrawing config={config} compact={compact} />
+        <div className="cfg-plan cfg-main">
+          <div className="cfg-view" role="group" aria-label="Affichage">
+            <button type="button" aria-pressed={showPhoto} disabled={!photo} onClick={() => setView('photo')}>Photo</button>
+            <button type="button" aria-pressed={!showPhoto} onClick={() => setView('plan')}>Plan</button>
+          </div>
+          {/* The plan stays in place under the photo: the area keeps the same size when switching. */}
+          <div className={showPhoto ? 'cfg-main-hidden' : undefined}>
+            <ConfigDrawing config={config} compact={compact} />
+          </div>
+          {showPhoto && (
+            <div className="cfg-main-photo">
+              <Image
+                key={photo.src}
+                className={photo.cover ? 'is-cover' : undefined}
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                loading="eager"
+                sizes="(max-width: 1000px) 100vw, 680px"
+              />
+            </div>
+          )}
         </div>
         <dl className="cfg-sheet" aria-live="polite">
           {model && <div><dt>Modèle</dt><dd>{model.name}</dd></div>}
@@ -141,24 +166,17 @@ export function Configurator({ initial }: { initial: Config }) {
           {current !== undefined && <div><dt>Intensité</dt><dd>≈ {formatNumber(current, 2)} A</dd></div>}
           {load !== undefined && <div><dt>Charge surfacique</dt><dd>≈ {formatNumber(load, 2)} W/cm²</dd></div>}
         </dl>
-        {/* Photo of the chosen product and model (client's photos, see lib/product-photos.ts); drawing until then. */}
         {family && (
-          <figure className="cfg-photo">
-            <div className="cfg-photo-img">
-              {photo ? (
-                <Image key={photo.src} className="photo-fill" src={photo.src} alt={photo.alt} fill sizes="200px" />
-              ) : (
-                <ProductArt name={model?.art ?? family.art} />
-              )}
-            </div>
-            <figcaption>
+          <div className={photo ? 'cfg-photo cfg-photo-text' : 'cfg-photo'}>
+            {!photo && <div className="cfg-photo-img"><ProductArt name={model?.art ?? family.art} /></div>}
+            <div className="cfg-photo-caption">
               <strong>{model?.name ?? family.title}</strong>
-              <span>{photo ? family.title : 'Illustration · photo du produit à venir'}</span>
+              <span>{!photo ? 'Illustration · photo du produit à venir' : model && !isModelPhoto ? `Photo du produit : ${family.title}` : family.title}</span>
               <Link href={model ? `/produits/${family.slug}/${model.slug}` : `/produits/${family.slug}`}>
                 Voir la fiche <ArrowRight size={14} />
               </Link>
-            </figcaption>
-          </figure>
+            </div>
+          </div>
         )}
       </div>
 
@@ -189,7 +207,7 @@ export function Configurator({ initial }: { initial: Config }) {
               label="Modèle"
               options={models.map((m) => ({ value: m.slug, label: m.name }))}
               value={config.model}
-              onChange={(v) => { touched.current = true; setConfig((c) => withModel(c, v)) }}
+              onChange={(v) => { touched.current = true; setView('photo'); setConfig((c) => withModel(c, v)) }}
             />
             {model && (
               <p className="cfg-hint">
@@ -203,9 +221,9 @@ export function Configurator({ initial }: { initial: Config }) {
         <div className="cfg-group">
           <h3>{models.length > 1 ? 3 : 2}. Dimensions</h3>
           {def.dims.map((f) => (
-            <NumberControl key={f.key} field={f} value={config.values[f.key]} onChange={(n) => update({ values: { ...config.values, [f.key]: n } })} />
+            <NumberControl key={f.key} field={f} value={config.values[f.key]} onChange={(n) => { setView('plan'); update({ values: { ...config.values, [f.key]: n } }) }} />
           ))}
-          {def.choice && <Pills label={def.choice.label} options={def.choice.options} value={config.choice} onChange={(v) => { touched.current = true; setConfig((c) => withChoice(c, v)) }} />}
+          {def.choice && <Pills label={def.choice.label} options={def.choice.options} value={config.choice} onChange={(v) => { touched.current = true; setView('plan'); setConfig((c) => withChoice(c, v)) }} />}
         </div>
 
         <div className="cfg-group">
