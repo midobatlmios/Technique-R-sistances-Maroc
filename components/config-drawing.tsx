@@ -315,7 +315,9 @@ function sonde(c: Config, heat: string): ReactNode {
   const r = (n: number) => Math.round(n * 10) / 10
   const len = r(logMap(l, 20, 1000, 120, 300))
   const h = r(linMap(d, 1, 12, 6, 26))
-  const fix = c.choice
+  // Version chosen (lib/configurator.ts) → fixation drawn. PT100/PT1000 (2, 3 or 4 wires) have a head.
+  const fixOf: Record<string, string> = { fil: 'souple', ph: 'tete', 'raccord-du-fixation': 'visser' }
+  const fix = fixOf[c.choice] ?? (c.choice.endsWith('fil') ? 'tete' : c.choice)
   const fixW = fix === 'souple' ? 0 : fix === 'tete' ? 60 : fix === 'baionnette' ? 30 : 40
   const tail = r(logMap(cable, 100, 5000, 60, 150))
   const x0 = r((W - len - fixW - tail) / 2)

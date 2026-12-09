@@ -25,6 +25,8 @@ export type ModelSettings = {
   surface?: (v: Record<string, number>) => number
   drawing?: DrawingKey
   choice?: string
+  // A visible choice of its own (replaces the product's), e.g. the versions of one thermocouple type.
+  options?: ChoiceField
 }
 
 export type ConfigDef = {
@@ -46,6 +48,30 @@ const tube = (v: Record<string, number>) => Math.PI * (v.d / 10) * (v.l / 10)
 const flat = (v: Record<string, number>) => (v.l / 10) * (v.w / 10)
 
 const straight: ModelSettings = { choice: 'droite' }
+
+// Versions of the thermocouples and probes. Values are the names of the client's photo folders.
+// "ph" is the client's own word: no standard meaning found; read as a probe with a connection head
+// (to confirm with the client, 2026-12-09).
+const thermocoupleVersions: ChoiceField = {
+  key: 'version',
+  label: 'Version',
+  options: [
+    { value: 'fil', label: 'À fil' },
+    { value: 'ph', label: 'Plongeur à tête' },
+    { value: 'raccord-du-fixation', label: 'À raccord de fixation' },
+  ],
+  default: 'raccord-du-fixation', // the version with photos (2026-12-09)
+}
+const wireCount: ChoiceField = {
+  key: 'fils',
+  label: 'Montage',
+  options: [
+    { value: '2fil', label: '2 fils' },
+    { value: '3fil', label: '3 fils' },
+    { value: '4fil', label: '4 fils' },
+  ],
+  default: '3fil',
+}
 
 const allDefs: ConfigDef[] = [
   {
@@ -186,13 +212,13 @@ const allDefs: ConfigDef[] = [
       { key: 'l', label: 'Longueur de la canne', short: 'L', unit: 'mm', min: 20, max: 1000, step: 5, default: 100 },
       { key: 'c', label: 'Longueur du câble', short: 'Câble', unit: 'mm', min: 100, max: 5000, step: 50, default: 1000 },
     ],
-    // Not a heating element: no "Alimentation" step. The model sets the fixation drawn on the plan.
+    // Not a heating element: no "Alimentation" step. Each model has its own versions (client's folders,
+    // 2026-12-09: public/produits/thermocouples-sondes/<type>/<version>/), which also set the plan's fixation.
     models: {
-      // K, J, PT100 and PT1000 share the same body: drawn with a connection head, like the photo.
-      'thermocouples-type-k': { choice: 'tete' },
-      'thermocouples-type-j': { choice: 'tete' },
-      'thermocouples-type-pt100': { choice: 'tete' },
-      'thermocouples-type-pt1000': { choice: 'tete' },
+      'thermocouples-type-k': { options: thermocoupleVersions },
+      'thermocouples-type-j': { options: thermocoupleVersions },
+      'thermocouples-type-pt100': { options: wireCount },
+      'thermocouples-type-pt1000': { options: wireCount },
     },
   },
 ]
@@ -227,8 +253,8 @@ export function resolveDef(c: Pick<Config, 'type' | 'model'>): ConfigDef {
   const base = getDef(c.type) ?? configDefs[0]
   const m = base.models?.[c.model]
   if (!m) return base
-  const { choice: _choice, ...rest } = m
-  return { ...base, ...rest }
+  const { choice: _choice, options, ...rest } = m
+  return { ...base, ...rest, ...(options ? { choice: options } : {}) }
 }
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
@@ -246,7 +272,7 @@ export function withModel(c: Config, model: string): Config {
     }),
   )
   const samePower = prev.power && def.power && prev.power.max === def.power.max && prev.power.min === def.power.min
-  const choice = base.models?.[model]?.choice ?? (base.choice ? (base.choice.options.some((o) => o.value === c.choice) ? c.choice : base.choice.default) : '')
+  const choice = base.models?.[model]?.choice ?? (def.choice ? (def.choice.options.some((o) => o.value === c.choice) ? c.choice : def.choice.default) : '')
   return { ...c, model, values, choice, power: def.power ? (samePower ? c.power : def.power.default) : 0 }
 }
 
@@ -296,7 +322,7 @@ export function configFromParams(input: Record<string, string | string[] | undef
     if (Number.isFinite(n) && one(f.key)) config.values[f.key] = clamp(n, f.min, f.max)
   }
   const choice = one('opt')
-  if (base.choice && choice && base.choice.options.some((o) => o.value === choice)) config.choice = choice
+  if (def.choice && choice && def.choice.options.some((o) => o.value === choice)) config.choice = choice
   const voltage = one('u')
   if (voltage && voltages.some((v) => v.value === voltage)) config.voltage = voltage
   const power = Number(one('p'))
@@ -310,7 +336,7 @@ export function configToParams(c: Config): URLSearchParams {
   const p = new URLSearchParams({ type: c.type })
   for (const [k, v] of Object.entries(c.values)) p.set(k, String(v))
   if (c.model) p.set('m', c.model)
-  if (c.choice && getDef(c.type)?.choice) p.set('opt', c.choice)
+  if (c.choice && resolveDef(c).choice) p.set('opt', c.choice)
   if (resolveDef(c).power) {
     p.set('u', c.voltage)
     p.set('p', String(c.power))

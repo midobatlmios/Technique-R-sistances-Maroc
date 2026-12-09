@@ -6,7 +6,7 @@ import { ArrowRight, Info } from 'lucide-react'
 import Image from 'next/image'
 import { ConfigDrawing } from '@/components/config-drawing'
 import { ProductArt } from '@/components/product-art'
-import { getConfigPhoto, getTypePhotos } from '@/lib/product-photos'
+import { getConfigPhoto, getTypePhotos, getVersionPhotos } from '@/lib/product-photos'
 import { getProduct } from '@/lib/products'
 import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { contact } from '@/lib/contact'
@@ -109,9 +109,9 @@ export function Configurator({ initial }: { initial: Config }) {
   const { dims, option, model } = describe(config)
   const models = getModels(def)
   const family = getProduct(def.productSlug)
-  const photo = getConfigPhoto(def.productSlug, config.model)
+  const photo = getConfigPhoto(def.productSlug, config.model, config.choice)
   const showPhoto = photo !== undefined && view === 'photo'
-  const isModelPhoto = getTypePhotos(def.productSlug, config.model).length > 0
+  const isModelPhoto = getTypePhotos(def.productSlug, config.model).length > 0 || getVersionPhotos(def.productSlug, config.model, config.choice).length > 0
 
   // Keep the URL in sync, so a configuration can be shared or bookmarked.
   useEffect(() => {
@@ -223,7 +223,7 @@ export function Configurator({ initial }: { initial: Config }) {
           {def.dims.map((f) => (
             <NumberControl key={f.key} field={f} value={config.values[f.key]} onChange={(n) => { setView('plan'); update({ values: { ...config.values, [f.key]: n } }) }} />
           ))}
-          {def.choice && <Pills label={def.choice.label} options={def.choice.options} value={config.choice} onChange={(v) => { touched.current = true; setView('plan'); setConfig((c) => withChoice(c, v)) }} />}
+          {def.choice && <Pills label={def.choice.label} options={def.choice.options} value={config.choice} onChange={(v) => { touched.current = true; setView(getVersionPhotos(def.productSlug, config.model, v).length ? 'photo' : 'plan'); setConfig((c) => withChoice(c, v)) }} />}
         </div>
 
         <div className="cfg-group">

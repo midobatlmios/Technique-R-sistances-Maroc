@@ -30,7 +30,13 @@ const blindees = [
   img('resistances-blindees/blindees-droites-formees/2', 'Résistances blindées de différentes formes'),
   img('resistances-blindees/blindees-droites-formees/3', 'Ensemble de résistances blindées cintrées'),
 ]
-const ailettes = [img('resistances-blindees/a-ailettes/1', 'Trois résistances blindées à ailettes')]
+// 2 and 3: client's photos (2026-12-09), cut out with scripts/white-bg.py. Spiral fin, U shape:
+// "à ailettes" is our reading, to confirm with the client (heats air?).
+const ailettes = [
+  img('resistances-blindees/a-ailettes/1', 'Trois résistances blindées à ailettes'),
+  img('resistances-blindees/a-ailettes/2', 'Résistance blindée en U à ailette spiralée, embouts protégés'),
+  img('resistances-blindees/a-ailettes/3', 'Résistance blindée en U à ailette spiralée, vue verticale'),
+]
 const fours = [img('resistances-blindees/fours-et-plaques/1', 'Résistance blindée en serpentin')]
 const bride = [
   img('thermoplongeurs/a-bride/1', 'Thermoplongeur à bride à plusieurs éléments'),
@@ -39,27 +45,76 @@ const bride = [
 const bouchon = [
   img('thermoplongeurs/bouchon-filete/1', 'Thermoplongeurs à bouchon fileté de différentes tailles, avec accessoires'),
   img('thermoplongeurs/bouchon-filete/2', 'Thermoplongeur à bouchon fileté'),
+  // 3 to 10: client's photos (2026-12-09), cut out with scripts/white-bg.py --flat.
+  img('thermoplongeurs/bouchon-filete/3', 'Thermoplongeur à bouchon fileté laiton, trois épingles en cuivre'),
+  img('thermoplongeurs/bouchon-filete/4', 'Thermoplongeur à bouchon fileté laiton, épingles en cuivre'),
+  img('thermoplongeurs/bouchon-filete/5', 'Thermoplongeur à bouchon fileté, épingles en inox'),
+  img('thermoplongeurs/bouchon-filete/6', 'Thermoplongeur inox à bouchon fileté et boîtier de raccordement'),
+  img('thermoplongeurs/bouchon-filete/7', 'Bouchon fileté en laiton percé pour les épingles et le doigt de gant'),
+  img('thermoplongeurs/bouchon-filete/8', 'Bouchon fileté en acier percé pour les épingles et le doigt de gant'),
+  img('thermoplongeurs/bouchon-filete/9', 'Bouchon fileté en acier, vue de profil'),
+  // 10: what this fitting is exactly is to confirm with the client.
+  img('thermoplongeurs/bouchon-filete/10', 'Raccord fileté en laiton pour thermoplongeur'),
 ]
+// Already on white (cleaned before 2026-12-09), framed with scripts/white-bg.py. 1 and 2 are the same roll.
+const teflonNonAdhesif = [
+  img('isolants/isolant-teflon-non-adhesive/1', 'Rouleau étroit de tissu de verre téflonné marron'),
+  img('isolants/isolant-teflon-non-adhesive/3', 'Grand rouleau de tissu de verre téflonné marron, debout'),
+  img('isolants/isolant-teflon-non-adhesive/2', 'Rouleau de tissu de verre téflonné, vu de biais'),
+]
+// Manufacturer's product photo (Ambro-Sol), stood upright and framed with scripts/white-bg.py (2026-12-09).
+const spraySilicone = [img('isolants/isolant-spray-silicone/1', 'Aérosol silicone Ambro-Sol')]
 const teflonAdhesif = [img('isolants/isolant-teflon-adhesive/1', 'Rouleau de téflon adhésif avec film de protection jaune')]
-const cartouches = [img('cartouches-chauffantes/sorties-droites-coudees/1', 'Cartouches chauffantes à sorties droites et coudées')]
+// Studio photo sent by the client (2026-12-09), already on white: looks like a supplier/catalogue photo,
+// usage rights to confirm. "Haute densité" was chosen by the user.
+const hauteDensite = [img('cartouches-chauffantes/haute-densite/1', 'Trois cartouches chauffantes haute densité en inox, sorties fils fibre de verre')]
+// 2 and 3: client's photos (2026-12-09), cut out with scripts/white-bg.py. The cartridge shown has been used.
+const cartouches = [
+  img('cartouches-chauffantes/sorties-droites-coudees/1', 'Cartouches chauffantes à sorties droites et coudées'),
+  img('cartouches-chauffantes/sorties-droites-coudees/2', 'Cartouche chauffante à sorties droites, fils gainés fibre de verre'),
+  img('cartouches-chauffantes/sorties-droites-coudees/3', 'Cartouche chauffante avec ses deux fils de sortie droits'),
+]
 const raccordement = [
   img('accessoires-regulation/raccordement/1', 'Domino de raccordement en céramique, trois pôles'),
   img('accessoires-regulation/raccordement/2', 'Domino de raccordement en céramique, deux pôles'),
 ]
 
+// Client's photos (2026-12-09), cut out with scripts/white-bg.py; a loose cable on the bench erased by hand.
+// Green/white braid = IEC colour code of type K. Grey braid with white + red leads = ANSI type J
+// (could also be a 2-wire PT100: to confirm with the client).
+const tcK = [
+  img('thermocouples-sondes/type-k/raccord-du-fixation/2', 'Thermocouples type K à raccord fileté et ressort, câble tressé vert et blanc'),
+  img('thermocouples-sondes/type-k/raccord-du-fixation/1', 'Lot de thermocouples type K à raccord de fixation, vus de dessus'),
+]
+const tcJ = [
+  img('thermocouples-sondes/type-J/raccord-du-fixation/2', 'Thermocouple type J à raccord fileté, écrou moleté et ressort, câble tressé inox'),
+  img('thermocouples-sondes/type-J/raccord-du-fixation/1', 'Thermocouple type J à raccord de fixation, vu de dessus'),
+]
 export const productPhotos: Record<string, ProductPhoto[]> = {
   'colliers-mica': [
     img('colliers-mica/1', 'Collier chauffant mica avec prise de raccordement', true),
     img('colliers-mica/2', 'Colliers chauffants mica de différentes dimensions'),
+    // 3 to 5: client's photos (2026-12-09), cut out with scripts/white-bg.py --flat.
+    img('colliers-mica/3', 'Collier chauffant mica inox avec serrage à barrettes et sortie gainée silicone'),
+    img('colliers-mica/4', 'Collier chauffant mica vu de dessus, perçage pour thermocouple'),
+    img('colliers-mica/5', 'Collier chauffant mica ouvert, câbles fibre de verre'),
   ],
   'colliers-ceramique': [img('colliers-ceramique/1', 'Collier chauffant céramique avec câble de raccordement', true)],
   'resistances-chauffantes': [infrarouge[0], formables[0], quartz[0]],
   barillets: [img('barillets/1', 'Résistance barillet en céramique')],
   'resistances-blindees': [blindees[0], ailettes[0], blindees[1], fours[0]],
   thermoplongeurs: [bouchon[0], bride[0], bouchon[1], bride[1]],
-  isolants: [img('isolants/1', 'Rouleau de téflon marron'), teflonAdhesif[0]],
+  isolants: [img('isolants/1', 'Rouleau de téflon marron'), teflonAdhesif[0], teflonNonAdhesif[0], spraySilicone[0]],
   'cartouches-chauffantes': [cartouches[0], img('cartouches-chauffantes/1', 'Cartouches chauffantes à fils gainés')],
-  'thermocouples-sondes': [img('thermocouples-sondes/1', 'Sonde de température avec tête de raccordement')],
+  'thermocouples-sondes': [
+    img('thermocouples-sondes/1', 'Sonde de température avec tête de raccordement'),
+    tcK[0],
+    tcJ[0],
+    // 2 and 3: client's photos (2026-12-09), cut out with scripts/white-bg.py --flat. Type (K or J) not known yet,
+    // so they sit on the family page, not on a model.
+    img('thermocouples-sondes/2', 'Thermocouple à baïonnette avec embout fileté, ressort et câble tressé inox'),
+    img('thermocouples-sondes/3', 'Thermocouple à baïonnette, câble tressé inox et cosses de raccordement'),
+  ],
   'accessoires-regulation': raccordement,
 }
 
@@ -81,21 +136,42 @@ export const typePhotos: Record<string, ProductPhoto[]> = {
   'thermoplongeurs/bouchon-filete': bouchon,
   'thermoplongeurs/a-bride': bride,
   'isolants/isolant-teflon-adhesive': teflonAdhesif,
+  'isolants/isolant-teflon-non-adhesive': teflonNonAdhesif,
+  'isolants/isolant-spray-silicone': spraySilicone,
+  'cartouches-chauffantes/haute-densite': hauteDensite,
   'cartouches-chauffantes/sorties-droites-coudees': cartouches,
   'accessoires-regulation/raccordement': raccordement,
 }
 
-export const getTypePhotos = (familySlug: string, typeSlug: string): ProductPhoto[] =>
-  typePhotos[`${familySlug}/${typeSlug}`] ?? []
+// Photos of one version of a model (the configurator's version choice). Key: '<famille>/<type>/<version>'.
+// Thermocouples: the client's folders public/produits/thermocouples-sondes/<dossier>/<version>/
+//   type-k/ and type-J/: fil, ph, raccord-du-fixation   ·   Pt-100/ and Pt-1000/: 2fil, 3fil, 4fil
+// Empty for now (folders created 2026-12-09, no photos yet). When a photo arrives, add for example:
+//   'thermocouples-sondes/thermocouples-type-k/fil': [img('thermocouples-sondes/type-k/fil/1', 'Thermocouple type K à fil')],
+// A version's photos also show on its model's page, after the model's own photos.
+export const versionPhotos: Record<string, ProductPhoto[]> = {
+  'thermocouples-sondes/thermocouples-type-k/raccord-du-fixation': tcK,
+  'thermocouples-sondes/thermocouples-type-j/raccord-du-fixation': tcJ,
+}
+
+export const getVersionPhotos = (familySlug: string, typeSlug: string, version: string): ProductPhoto[] =>
+  versionPhotos[`${familySlug}/${typeSlug}/${version}`] ?? []
+
+export const getTypePhotos = (familySlug: string, typeSlug: string): ProductPhoto[] => {
+  const prefix = `${familySlug}/${typeSlug}/`
+  const versions = Object.entries(versionPhotos).filter(([k]) => k.startsWith(prefix)).flatMap(([, v]) => v)
+  return [...(typePhotos[`${familySlug}/${typeSlug}`] ?? []), ...versions]
+}
 
 // Products whose models look alike: a model without its own photo can show the product's photo
 // (the configurator then captions it as the product, not the model).
 const modelsLookAlike = ['colliers-mica', 'barillets', 'cartouches-chauffantes', 'thermocouples-sondes']
 
 // Photo shown in the configurator next to the plan: it follows the chosen product and model.
-// Model photo first. The product's photo is used when no model is chosen, or when the models look
+// Photo of the chosen version first, then the model photo. The product's photo is used when no model is chosen, or when the models look
 // alike; otherwise it would show the wrong part (e.g. an infrared emitter for "Silicone").
 // undefined = the line drawing is shown instead.
-export const getConfigPhoto = (familySlug: string, typeSlug: string): ProductPhoto | undefined =>
-  getTypePhotos(familySlug, typeSlug)[0] ??
+export const getConfigPhoto = (familySlug: string, typeSlug: string, version = ''): ProductPhoto | undefined =>
+  getVersionPhotos(familySlug, typeSlug, version)[0] ??
+  (version ? typePhotos[`${familySlug}/${typeSlug}`]?.[0] : getTypePhotos(familySlug, typeSlug)[0]) ??
   (!typeSlug || modelsLookAlike.includes(familySlug) ? getProductPhotos(familySlug)[0] : undefined)
