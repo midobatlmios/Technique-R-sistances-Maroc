@@ -63,10 +63,32 @@ const teflonNonAdhesif = [
   img('isolants/isolant-teflon-non-adhesive/2', 'Rouleau de tissu de verre téflonné, vu de biais'),
 ]
 // Manufacturer's product photo (Ambro-Sol), stood upright and framed with scripts/white-bg.py (2026-12-09).
-const spraySilicone = [img('isolants/isolant-spray-silicone/1', 'Aérosol silicone Ambro-Sol')]
+const spraySilicone = [img('spray/spray-silicone/1', 'Aérosol silicone Ambro-Sol')]
+// Client's photos (2026-12-09), cut out with scripts/white-bg.py and turned upright. 1 = front, 2 = back label.
+const sprayCireMoule = [
+  img('spray/spray-cire-moule/1', 'Spray cire de protection pour moules MxS Mold Wax, 400 ml'),
+  img('spray/spray-cire-moule/2', 'Spray cire de protection pour moules, dos de l’aérosol'),
+]
+const spraySolvant = [
+  img('spray/spray-solvant-nettoyant/1', 'Spray solvant nettoyant universel Ambro-Sol, 400 ml'),
+  img('spray/spray-solvant-nettoyant/2', 'Spray solvant nettoyant universel, dos de l’aérosol'),
+]
 const teflonAdhesif = [img('isolants/isolant-teflon-adhesive/1', 'Rouleau de téflon adhésif avec film de protection jaune')]
 // Studio photo sent by the client (2026-12-09), already on white: looks like a supplier/catalogue photo,
 // usage rights to confirm. "Haute densité" was chosen by the user.
+// Sent by the client (2026-12-09), already on white, in their bag: supplier photos, usage rights to confirm.
+// Both are 3-wire probes; the user asked for them on the whole model, so every wire count shows them.
+const pt100 = [img('thermocouples-sondes/Pt-100/3fil/1', 'Sonde PT100 3 fils, câble silicone rouge et cosses à fourche, en sachet')]
+const pt1000 = [img('thermocouples-sondes/Pt-1000/3fil/1', 'Sonde PT1000 3 fils, câble silicone rouge et cosses à fourche, en sachet')]
+// One supplier-style image with three colliers sent by the client (2026-12-09), split into three by the
+// user's request. Folder name keeps the user's spelling. Usage rights to confirm.
+const colliersEtanches = [
+  img('colliers-mica/colliers-meca-etanche/1', 'Collier chauffant laiton Ø 40 × 40 mm avec bornier céramique et gaine tressée'),
+  img('colliers-mica/colliers-meca-etanche/2', 'Collier chauffant laiton avec bornier céramique, vu de l’autre côté'),
+  img('colliers-mica/colliers-meca-etanche/3', 'Petit collier chauffant laiton à serrage par vis, câble tressé et ressort de protection'),
+]
+// The one barillet photo is used for both models (user's choice, 2026-12-09).
+const barillet = [img('barillets/1', 'Résistance barillet en céramique')]
 const hauteDensite = [img('cartouches-chauffantes/haute-densite/1', 'Trois cartouches chauffantes haute densité en inox, sorties fils fibre de verre')]
 // 2 and 3: client's photos (2026-12-09), cut out with scripts/white-bg.py. The cartridge shown has been used.
 const cartouches = [
@@ -101,10 +123,11 @@ export const productPhotos: Record<string, ProductPhoto[]> = {
   ],
   'colliers-ceramique': [img('colliers-ceramique/1', 'Collier chauffant céramique avec câble de raccordement', true)],
   'resistances-chauffantes': [infrarouge[0], formables[0], quartz[0]],
-  barillets: [img('barillets/1', 'Résistance barillet en céramique')],
+  barillets: [barillet[0]],
   'resistances-blindees': [blindees[0], ailettes[0], blindees[1], fours[0]],
   thermoplongeurs: [bouchon[0], bride[0], bouchon[1], bride[1]],
-  isolants: [img('isolants/1', 'Rouleau de téflon marron'), teflonAdhesif[0], teflonNonAdhesif[0], spraySilicone[0]],
+  isolants: [img('isolants/1', 'Rouleau de téflon marron'), teflonAdhesif[0], teflonNonAdhesif[0]],
+  spray: [spraySilicone[0], sprayCireMoule[0], spraySolvant[0]],
   'cartouches-chauffantes': [cartouches[0], img('cartouches-chauffantes/1', 'Cartouches chauffantes à fils gainés')],
   'thermocouples-sondes': [
     img('thermocouples-sondes/1', 'Sonde de température avec tête de raccordement'),
@@ -137,7 +160,14 @@ export const typePhotos: Record<string, ProductPhoto[]> = {
   'thermoplongeurs/a-bride': bride,
   'isolants/isolant-teflon-adhesive': teflonAdhesif,
   'isolants/isolant-teflon-non-adhesive': teflonNonAdhesif,
-  'isolants/isolant-spray-silicone': spraySilicone,
+  'spray/spray-silicone': spraySilicone,
+  'spray/spray-cire-moule': sprayCireMoule,
+  'spray/spray-solvant-nettoyant': spraySolvant,
+  'thermocouples-sondes/thermocouples-type-pt100': pt100,
+  'thermocouples-sondes/thermocouples-type-pt1000': pt1000,
+  'colliers-mica/colliers-etanches-futs': colliersEtanches,
+  'barillets/barillets-standards': barillet,
+  'barillets/barillets-sur-mesure': barillet,
   'cartouches-chauffantes/haute-densite': hauteDensite,
   'cartouches-chauffantes/sorties-droites-coudees': cartouches,
   'accessoires-regulation/raccordement': raccordement,

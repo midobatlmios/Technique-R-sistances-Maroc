@@ -182,17 +182,15 @@ const allFamilies: Product[] = [
   {
     slug: 'isolants',
     title: 'Isolants',
-    detail: 'Spray silicone, isolant teflon adhesive/non adhesive et pieds rideaux isolants.',
+    detail: 'Isolant teflon adhesive et non adhesive.',
     art: 'isolation',
-    tags: ['Spray silicone', 'isolant teflon adhesive', 'isolant teflon non adhesive', 'Pieds rideaux'],
+    tags: ['isolant teflon adhesive', 'isolant teflon non adhesive'],
     intro:
       'Les isolants protègent vos équipements et vos éléments chauffants : ils limitent les pertes de chaleur et isolent électriquement les parties sous tension.',
-    // The client's 4 models (2026-12-05). Descriptions of Talon and Pieds rideaux, and the 4th name, still to come.
+    // The client's models (2026-12-05). Spray moved to its own product and Pieds rideaux removed by the user (2026-12-09).
     variants: [
-      { slug: 'isolant-spray-silicone', name: 'Isolant spray silicone', text: 'Isolant silicone en aérosol.' },
       { slug: 'isolant-teflon-adhesive', name: 'Isolant teflon adhesive', text: 'Description à compléter avec le client.' },
       { slug: 'isolant-teflon-non-adhesive', name: 'Isolant teflon non adhesive', text: 'Description à compléter avec le client.' },
-      { slug: 'isolants-pieds-rideaux', name: 'Isolants pieds rideaux', text: 'Description à compléter avec le client.' },
       
     ],
     applications: ['Fourreaux de presses', 'Vannes et brides', 'Tuyauteries chaudes', 'Cuves'],
@@ -202,7 +200,32 @@ const allFamilies: Product[] = [
       { q: 'Quel gain en énergie ?', a: 'Il dépend de l’installation, mais isoler les surfaces chaudes réduit nettement les pertes et la chaleur dans l’atelier.' },
     ],
     related: ['colliers-mica', 'colliers-ceramique', 'resistances-chauffantes'],
-    seo: 'Isolants : spray silicone, talons et pieds rideaux isolants. Casablanca.',
+    seo: 'Isolants en téflon adhésif et non adhésif. Casablanca.',
+  },
+  {
+    // Was model 01 of Isolants until 2026-12-09: the user made it its own product, named "Spray",
+    // listed with the products TRM makes (not with the resold accessories).
+    slug: 'spray',
+    title: 'Spray',
+    detail: 'Sprays techniques : silicone, cire de protection pour moules et solvant nettoyant.',
+    art: 'consommables',
+    tags: ['Silicone', 'Protection des moules', 'Nettoyant'],
+    intro:
+      'Des sprays techniques en aérosol pour l’entretien de vos moules et de vos équipements : lubrifier, protéger et nettoyer.',
+    // Three sprays from the client (2026-12-09). Texts drawn from the can labels, to confirm with the client.
+    variants: [
+      { slug: 'spray-silicone', name: 'Spray silicone', text: 'Silicone en aérosol.' },
+      { slug: 'spray-cire-moule', name: 'Cire de protection pour moules', text: 'Protège les moules contre la corrosion. Séchage rapide, film sec et durable, ne se dissout pas dans l’eau.' },
+      { slug: 'spray-solvant-nettoyant', name: 'Solvant nettoyant universel', text: 'Nettoie et dégraisse toutes les surfaces sans laisser de résidu.' },
+    ],
+    applications: ['Moules et outillages', 'Maintenance', 'Protection des pièces'],
+    sectors: ['Plasturgie', 'Emballage industriel', 'Maintenance industrielle'],
+    quoteInfo: ['Produit souhaité', 'Conditionnement', 'Quantité'],
+    faq: [
+      { q: 'Livrez-vous en petites quantités ?', a: 'Oui, contactez-nous pour connaître les conditionnements disponibles.' },
+    ],
+    related: ['isolants', 'consommables', 'accessoires-regulation'],
+    seo: 'Sprays techniques : silicone, cire de protection pour moules, solvant nettoyant universel. Casablanca.',
   },
   {
     slug: 'cartouches-chauffantes',

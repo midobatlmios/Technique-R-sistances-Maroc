@@ -29,7 +29,9 @@ const nextConfig = {
       ['/produits/resistances-silicone/:path*', '/produits/resistances-chauffantes/resistances-silicone'],
       // Isolants models replaced by the client's own (2026-12-05): the old model pages land on the product page.
       ['/produits/matelas-isolation/:path*', '/produits/isolants'],
-      ['/produits/isolants/:model(isolants-thermiques|isolants-electriques|matelas-housses|matelas-demontables|housses-sur-mesure)', '/produits/isolants'],
+      // The spray left Isolants to become its own product (2026-12-09).
+      ['/produits/isolants/isolant-spray-silicone', '/produits/spray/spray-silicone'],
+      ['/produits/isolants/:model(isolants-thermiques|isolants-electriques|matelas-housses|matelas-demontables|housses-sur-mesure|isolants-pieds-rideaux)', '/produits/isolants'],
     ]
     return [
       { source: '/sur-mesure', destination: '/configurateur', permanent: true },

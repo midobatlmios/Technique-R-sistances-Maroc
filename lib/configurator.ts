@@ -174,7 +174,7 @@ const allDefs: ConfigDef[] = [
     type: 'isolants',
     name: 'Isolant',
     productSlug: 'isolants',
-    hint: 'Spray silicone, talon ou pieds rideaux : choisissez le modèle.',
+    hint: 'Téflon adhésif ou non adhésif : choisissez le modèle.',
     drawing: 'isolation',
     dims: [
       { key: 'l', label: 'Longueur', short: 'L', unit: 'mm', min: 100, max: 3000, step: 10, default: 600 },
